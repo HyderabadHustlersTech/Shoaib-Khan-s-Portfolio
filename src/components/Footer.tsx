@@ -7,7 +7,7 @@ import { LinkedIn, Instagram, ArrowDown } from "@/components/ui/Icons";
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-ink-deep">
-      <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-16 sm:px-8 sm:pt-20">
+      <div className="mx-auto max-w-[1400px] px-5 pb-6 pt-16 sm:px-8 sm:pt-20">
         {/* Giant wordmark */}
         <button
           onClick={scrollToTop}
@@ -20,7 +20,7 @@ export default function Footer() {
           </span>
         </button>
 
-        <div className="mt-12 flex flex-col gap-10 border-t border-line pt-8">
+        <div className="mt-12 flex flex-col gap-8 border-t border-line pt-8">
           {/* socials + copyright */}
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
@@ -46,34 +46,35 @@ export default function Footer() {
               </a>
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-cream">
-              © {new Date().getFullYear()} Shoaib Khan, Hyderabad, India
+              © {Math.max(2027, new Date().getFullYear())} Shoaib Khan, Hyderabad, India
             </p>
           </div>
 
-          {/* centered developer credit */}
-          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-base text-cream-dim sm:text-lg">
-            {developerCredit.prefix}
-            <a
-              href={developerCredit.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={developerCredit.name}
-              className="opacity-90 transition-opacity hover:opacity-100"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={developerCredit.logo} alt={developerCredit.name} width={104} height={60} loading="lazy" className="h-12 w-auto" />
-            </a>
-          </p>
-
-          {/* back to top — lowered */}
-          <div className="flex justify-center">
+          {/* developer credit in the centre, back to top in the lower right corner */}
+          <div className="flex items-center justify-between gap-4 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <p className="flex items-center gap-x-3 text-sm text-cream-dim sm:col-start-2 sm:gap-x-4 sm:text-lg">
+              {developerCredit.prefix}
+              <a
+                href={developerCredit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={developerCredit.name}
+                className="shrink-0 opacity-90 transition-opacity hover:opacity-100"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={developerCredit.logo} alt={developerCredit.name} width={104} height={60} loading="lazy" className="h-12 w-auto" />
+              </a>
+            </p>
             <button
               onClick={scrollToTop}
               data-cursor-hover
-              className="group flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cream-dim transition-colors hover:text-gold"
+              aria-label="Back to top"
+              className="group flex shrink-0 items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-cream-dim transition-colors hover:text-gold sm:col-start-3 sm:justify-self-end"
             >
-              Back to top
-              <ArrowDown className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-y-1" />
+              <span className="hidden md:inline">Back to top</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line transition-colors group-hover:border-gold">
+                <ArrowDown className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-y-0.5" />
+              </span>
             </button>
           </div>
         </div>
