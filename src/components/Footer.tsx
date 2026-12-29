@@ -51,15 +51,17 @@ export default function Footer() {
           </div>
 
           {/* centered developer credit */}
-          <p className="text-center text-base text-cream-dim sm:text-lg">
-            {developerCredit.prefix}{" "}
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-base text-cream-dim sm:text-lg">
+            {developerCredit.prefix}
             <a
               href={developerCredit.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-gold transition-colors hover:text-gold-bright"
+              aria-label={developerCredit.name}
+              className="opacity-90 transition-opacity hover:opacity-100"
             >
-              {developerCredit.name}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={developerCredit.logo} alt={developerCredit.name} width={104} height={60} loading="lazy" className="h-12 w-auto" />
             </a>
           </p>
 

@@ -397,6 +397,7 @@ export const faqs: FaqItem[] = [
 
 export const developerCredit = {
   prefix: "Designed & Developed by",
-  name: "Mohammed Shoaib Choudry",
-  href: "https://shoaibchoudry.com",
+  name: "The Foundry Byte",
+  href: "https://thefoundrybyte.com",
+  logo: "/the-foundry-byte.svg",
 };
